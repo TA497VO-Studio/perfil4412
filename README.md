@@ -6,7 +6,7 @@ Página del proyecto final de **Flexión** (ESIME Ticomán, IPN): geometría, ce
 
 ## Contenido
 
-- `index.html`: la página, con una calculadora interactiva de perfiles NACA de cuatro dígitos.
+- `index.html`: la página, con una calculadora protegida con contraseña para cualquier perfil NACA de cuatro dígitos (propiedades, ejes principales, círculo de Mohr y hoja milimétrica imprimible).
 - `assets/animacion.mp4`: la animación del perfil.
 - `assets/Tesis_Perfil_NACA4412_Cuestas_Vivas.pdf`: la tesis completa.
 - `assets/Plano_NACA4412_1a1.pdf`: el plano a escala 1:1.
