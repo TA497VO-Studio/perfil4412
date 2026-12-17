@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil alar NACA 4412</title>
+<meta name="claude:search" content="Página de proyecto escolar sobre el perfil alar NACA 4412 con cuerda de 200 mm: muestra su contorno, el centroide, momentos de inercia y ejes principales. Incluye una calculadora interactiva de perfiles NACA de cuatro dígitos, una animación y descargas de la tesis y el plano. Estilo institucional en guinda y dorado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#6E1E3A;--d:#B08D57;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#1c1a1b,#f1ecee);--mut:light-dark(#5e575a,#b8adb2);--line:light-dark(#e6dfe2,#3a2e33);--soft:light-dark(#f8f2f4,#1f171b);--band:#3a0f20}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em}h2{font-size:clamp(28px,4vw,40px);font-weight:600}h3{font-size:19px}
+a{color:inherit}.w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:72px 0}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--band);color:#f3e6ea}
+nav .w{display:flex;gap:22px;align-items:center;height:58px;overflow-x:auto;white-space:nowrap}
+nav b{color:#fff;margin-right:auto;flex:none}nav a{flex:none;text-decoration:none;opacity:.85;font-size:15px}nav a:hover{opacity:1;color:#e7cc9a}
+.hero{background:var(--band);color:#fff;padding:56px 0 64px}
+.hero h1{font-size:clamp(40px,6.5vw,72px);font-weight:300;letter-spacing:-.01em}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:48px;align-items:center}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr);gap:34px}.foto{max-width:300px}}
+.eti{color:#e7cc9a;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;margin:0 0 14px}
+.pres{margin-top:26px;border-left:3px solid var(--d);padding:4px 0 4px 18px}
+.pres small{display:block;color:#e7cc9a;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.pres strong{display:block;font-size:clamp(24px,3vw,30px);font-weight:600;line-height:1.2;margin:4px 0 8px}
+.pres span{display:block;color:#ead9de;font-size:15.5px;line-height:1.55}
+.foto{position:relative;margin:0 14px 14px 0}
+.foto::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:2px solid var(--d);border-radius:16px}
+.foto img{position:relative;display:block;width:100%;height:auto;border-radius:16px;border:4px solid #f6efe3;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.hero p{max-width:640px;color:#ead9de;font-size:18px}
+.hero svg{width:100%;height:auto;display:block;margin:28px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.kpi{border-top:2px solid var(--d);padding-top:10px}.kpi small{display:block;color:#d6c1c8;font-size:14px}.kpi strong{font-size:30px;font-weight:600}
+</style>
+<nav><div class="w"><b>NACA 4412</b><a href="#animacion">Animación</a><a href="#metodo">Método</a><a href="#desarrollo">Cálculos</a><a href="#calculadora">Calculadora</a><a href="#resultados">Resultados</a><a href="#descargas">Descargas</a></div></nav>
+<header class="hero"><div class="w">
+<div class="top"><div>
+<p class="eti">Proyecto final · Flexión</p>
+<h1>Perfil alar NACA 4412</h1>
+<p>Geometría, centroide y propiedades de sección de un perfil asimétrico con cuerda de 200 mm, calculadas paso a paso y verificadas contra la tabla oficial de la NACA.</p>
+<div class="pres"><small>Presentado por</small><strong>Cuestas Vivas Jorge Octavio</strong>
+<span>Grupo 4AM2 · Profesor: Ing. Alejandro Mejía Carmona</span>
+<span>ESIME Ticomán · Instituto Politécnico Nacional · 2026</span></div>
+</div>
+<figure class="foto"><img src="assets/foto.jpg" width="600" height="785" alt="Fotografía de Jorge Octavio Cuestas Vivas"></figure>
+</div>
+<svg id="heroSvg" viewBox="0 0 1000 200" role="img" aria-label="Contorno del perfil NACA 4412 con su cuerda, línea media y centroide"></svg>
+<div class="kpis">
+<div class="kpi"><small>Área de la sección</small><strong class="num">3 299.90 mm²</strong></div>
+<div class="kpi"><small>Centroide, desde el borde de ataque</small><strong class="num">x̄ = 83.99 mm</strong></div>
+<div class="kpi"><small>Centroide, sobre la cuerda</small><strong class="num">ȳ = 6.23 mm</strong></div>
+<div class="kpi"><small>Giro de los ejes principales</small><strong class="num">θp = 0.19°</strong></div>
+</div>
+</div></header>
+
+<style>
+.vid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.vid{grid-template-columns:minmax(0,1fr)}}
+video{width:100%;border-radius:10px;background:#15161a;display:block}
+.eq{font-size:20px;font-weight:600;color:var(--g)}
+</style>
+<section id="animacion"><div class="w">
+<h2>Animación del perfil</h2>
+<p class="nota" style="margin-top:-6px">43 segundos: construcción del contorno, la placa de acrílico, el centroide y la comprobación por equilibrio.</p>
+<div class="vid">
+<video controls preload="metadata" poster="assets/poster.jpg" src="assets/animacion.mp4"></video>
+<div><h3>Comprobación por equilibrio</h3>
+<p>La placa de acrílico apoyada en un punto solo se queda horizontal si el apoyo está justo debajo del centroide:</p>
+<p class="eq">ΣF = 0 → N = W<br>ΣM = W·d = 0 → d = 0</p>
+<p class="nota">Animación generada a partir de las coordenadas calculadas; las vistas 3D son ilustrativas.</p></div>
+</div>
+</div></section>
+
+
+<style>
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:18px}
+.paso{border-left:3px solid var(--g);padding:2px 0 2px 16px}.paso b{color:var(--g);font-size:15px}
+.paso p{margin:.3em 0 0;color:var(--mut);font-size:15.5px}
+.cmp{margin-top:36px}.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 92px;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.bar i{display:block;height:14px;background:var(--d);border-radius:3px}.bar.e i{background:var(--g)}
+</style>
+<section id="metodo"><div class="w">
+<h2>Del número NACA al centroide, en cuatro pasos</h2>
+<div class="pasos" id="pasos"></div>
+<div class="cmp"><h3>Dos métodos numéricos que coinciden</h3>
+<p class="nota">Error en la posición del centroide x̄ respecto al cálculo exacto (en mm). El método a mano solo usa las 18 estaciones de la tabla oficial.</p>
+<div id="barras"></div></div>
+</div></section>
+
+<style>
+.dev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px;margin-top:22px}
+.st{border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:var(--bg);position:relative}
+.st h3{display:flex;gap:12px;align-items:baseline;font-size:18px;margin-bottom:10px}
+.st h3 em{font-style:normal;color:#fff;background:var(--g);border-radius:50%;width:30px;height:30px;flex:none;display:grid;place-items:center;font-size:14px}
+.st p{margin:.4em 0;font-size:15.5px;color:var(--mut)}
+.f{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:17.5px;background:var(--soft);border-left:3px solid var(--d);border-radius:0 8px 8px 0;padding:10px 14px;margin:8px 0;overflow-x:auto;white-space:nowrap;line-height:1.9}
+.f i{font-style:italic}.f b{color:var(--g);font-weight:700}
+.st .r{display:inline-block;margin-top:6px;font-weight:700;color:var(--g);border-bottom:2px solid var(--d)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 2px}.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.mt{width:100%;border-collapse:collapse;margin-top:28px;background:var(--bg)}.mt th,.mt td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right}.mt th{color:var(--g);border-bottom:2px solid var(--g)}.mt td:first-child,.mt th:first-child{text-align:left}
+</style>
+<section id="desarrollo"><div class="w">
+<h2>Desarrollo de los cálculos</h2>
+<p class="nota">Valores para el NACA 4412 con c = 200 mm. Para mostrar las ecuaciones se toma como ejemplo la estación x = 60 mm (x/c = 0.30); el programa repite lo mismo en cada punto del contorno.</p>
+<div class="dev">
+
+<div class="st"><h3><em>1</em>Parámetros del perfil</h3>
+<p>Cada dígito de la designación se convierte en una fracción de la cuerda:</p>
+<div class="f"><i>m</i> = 4/100 = 0.04 &nbsp;·&nbsp; <i>p</i> = 4/10 = 0.40 &nbsp;·&nbsp; <i>t</i> = 12/100 = 0.12</div>
+<p>Combadura máxima de 0.04·200 = 8 mm a 0.40·200 = 80 mm del borde de ataque, y espesor máximo cercano a 0.12·200 = 24 mm.</p></div>
+
+<div class="st"><h3><em>2</em>Medio espesor</h3>
+<div class="f"><i>y<sub>t</sub></i> = 5<i>t</i>(0.2969√<i>x</i> − 0.1260<i>x</i> − 0.3516<i>x</i>² + 0.2843<i>x</i>³ − 0.1015<i>x</i>⁴)</div>
+<div class="f"><i>y<sub>t</sub></i>(0.30) = 0.6(0.16262 − 0.03780 − 0.03164 + 0.00768 − 0.00082) = 0.06002</div>
+<span class="r">y<sub>t</sub> = 0.06002 · 200 = 12.00 mm</span></div>
+
+<div class="st"><h3><em>3</em>Línea media y su pendiente</h3>
+<p>Como x = 0.30 &lt; p, se usa el tramo delantero:</p>
+<div class="f"><i>y<sub>c</sub></i> = <span class="fr"><span><i>m</i></span><span><i>p</i>²</span></span>(2<i>px</i> − <i>x</i>²) = <span class="fr"><span>0.04</span><span>0.16</span></span>(0.24 − 0.09) = 0.0375</div>
+<div class="f"><span class="fr"><span><i>dy<sub>c</sub></i></span><span><i>dx</i></span></span> = <span class="fr"><span>2<i>m</i></span><span><i>p</i>²</span></span>(<i>p</i> − <i>x</i>) = 0.5(0.10) = 0.05 &nbsp;→&nbsp; <i>θ</i> = tan⁻¹(0.05) = 2.862°</div>
+<span class="r">y<sub>c</sub> = 0.0375 · 200 = 7.50 mm</span></div>
+
+<div class="st"><h3><em>4</em>Puntos del contorno</h3>
+<p>El espesor se aplica perpendicular a la línea media:</p>
+<div class="f"><i>x<sub>u</sub></i> = <i>x</i> − <i>y<sub>t</sub></i> sen<i>θ</i> = 59.40 mm &nbsp;&nbsp; <i>y<sub>u</sub></i> = <i>y<sub>c</sub></i> + <i>y<sub>t</sub></i> cos<i>θ</i> = 19.49 mm</div>
+<div class="f"><i>x<sub>l</sub></i> = <i>x</i> + <i>y<sub>t</sub></i> sen<i>θ</i> = 60.60 mm &nbsp;&nbsp; <i>y<sub>l</sub></i> = <i>y<sub>c</sub></i> − <i>y<sub>t</sub></i> cos<i>θ</i> = −4.49 mm</div>
+<p>Comparadas con el NACA Report 824, las ordenadas difieren como máximo 2.4 µm.</p></div>
+
+<div class="st"><h3><em>5</em>Área de la sección</h3>
+<p>Con los puntos del contorno ordenados, la fórmula del polígono (Green) da el área exacta del contorno:</p>
+<div class="f"><i>A</i> = ½ Σ (<i>x<sub>i</sub></i> <i>y</i><sub><i>i</i>+1</sub> − <i>x</i><sub><i>i</i>+1</sub> <i>y<sub>i</sub></i>)</div>
+<span class="r">A = 3 299.90 mm²</span></div>
+
+<div class="st"><h3><em>6</em>Momentos de primer orden</h3>
+<div class="f"><i>Q<sub>y</sub></i> = ⅙ Σ (<i>x<sub>i</sub></i> + <i>x</i><sub><i>i</i>+1</sub>) <i>a<sub>i</sub></i> = 277 148.08 mm³</div>
+<div class="f"><i>Q<sub>x</sub></i> = ⅙ Σ (<i>y<sub>i</sub></i> + <i>y</i><sub><i>i</i>+1</sub>) <i>a<sub>i</sub></i> = 20 552.11 mm³</div>
+<p>donde a<sub>i</sub> = x<sub>i</sub> y<sub>i+1</sub> − x<sub>i+1</sub> y<sub>i</sub>. Ejes de referencia: origen en el borde de ataque, x sobre la cuerda.</p></div>
+
+<div class="st"><h3><em>7</em>Centroide</h3>
+<div class="f"><i>x̄</i> = <span class="fr"><span><i>Q<sub>y</sub></i></span><span><i>A</i></span></span> = <span class="fr"><span>277 148.08</span><span>3 299.90</span></span> = <b>83.99 mm</b> &nbsp;&nbsp; <i>ȳ</i> = <span class="fr"><span><i>Q<sub>x</sub></i></span><span><i>A</i></span></span> = <span class="fr"><span>20 552.11</span><span>3 299.90</span></span> = <b>6.23 mm</b></div>
+<p>El centroide queda al 42 % de la cuerda y por encima de ella, porque la combadura sube la sección.</p></div>
+
+<div class="st"><h3><em>8</em>Inercias respecto al borde de ataque</h3>
+<div class="f"><i>I<sub>x</sub></i> = <span class="fr"><span>1</span><span>12</span></span>Σ(<i>y<sub>i</sub></i>² + <i>y<sub>i</sub>y</i><sub><i>i</i>+1</sub> + <i>y</i><sub><i>i</i>+1</sub>²)<i>a<sub>i</sub></i> = 248 920.20 mm⁴</div>
+<div class="f"><i>I<sub>y</sub></i> = 30 588 147.56 mm⁴ &nbsp;&nbsp; <i>I<sub>xy</sub></i> = 1 749 796.22 mm⁴</div></div>
+
+<div class="st"><h3><em>9</em>Teorema de ejes paralelos</h3>
+<div class="f"><i>I<sub>x̄</sub></i> = <i>I<sub>x</sub></i> − <i>Aȳ</i>² = 248 920.20 − 3 299.90(6.228)² = <b>120 919.50 mm⁴</b></div>
+<div class="f"><i>I<sub>ȳ</sub></i> = <i>I<sub>y</sub></i> − <i>Ax̄</i>² = 30 588 147.56 − 3 299.90(83.987)² = <b>7 311 346.64 mm⁴</b></div>
+<div class="f"><i>I<sub>x̄ȳ</sub></i> = <i>I<sub>xy</sub></i> − <i>Ax̄ȳ</i> = <b>23 688.85 mm⁴</b> &nbsp;&nbsp; <i>J</i> = <i>I<sub>x̄</sub></i> + <i>I<sub>ȳ</sub></i> = <b>7 432 266.14 mm⁴</b></div></div>
+
+<div class="st"><h3><em>10</em>Ejes principales y círculo de Mohr</h3>
+<div class="f">tan 2<i>θ<sub>p</sub></i> = <span class="fr"><span>−2<i>I<sub>x̄ȳ</sub></i></span><span><i>I<sub>x̄</sub></i> − <i>I<sub>ȳ</sub></i></span></span> = 0.00659 &nbsp;→&nbsp; <i>θ<sub>p</sub></i> = <b>0.19°</b></div>
+<div class="f"><i>C</i> = <span class="fr"><span><i>I<sub>x̄</sub></i> + <i>I<sub>ȳ</sub></i></span><span>2</span></span> = 3 716 133.07 &nbsp;&nbsp; <i>R</i> = √[((<i>I<sub>x̄</sub></i> − <i>I<sub>ȳ</sub></i>)/2)² + <i>I<sub>x̄ȳ</sub></i>²] = 3 595 291.61</div>
+<span class="r">I₁ = C + R = 7 311 424.68 mm⁴ · I₂ = C − R = 120 841.46 mm⁴</span></div>
+
+<div class="st"><h3><em>11</em>Radios de giro y módulos de sección</h3>
+<div class="f"><i>r<sub>x</sub></i> = √(<i>I<sub>x̄</sub></i>/<i>A</i>) = 6.05 mm &nbsp;&nbsp; <i>r<sub>y</sub></i> = √(<i>I<sub>ȳ</sub></i>/<i>A</i>) = 47.07 mm</div>
+<div class="f"><i>S</i><sub>sup</sub> = <span class="fr"><span>120 919.50</span><span>13.54</span></span> = 8 928.18 mm³ &nbsp;&nbsp; <i>S</i><sub>inf</sub> = <span class="fr"><span>120 919.50</span><span>12.03</span></span> = 10 053.07 mm³</div>
+<p>13.54 mm y 12.03 mm son las distancias del centroide a la fibra superior e inferior.</p></div>
+
+</div>
+<div class="scroll"><table class="mt num"><thead><tr><th>Método</th><th>A (mm²)</th><th>x̄ (mm)</th><th>ȳ (mm)</th></tr></thead><tbody>
+<tr><td>Franjas, trapecio (18 estaciones)</td><td>3 283.39</td><td>83.73</td><td>6.23</td></tr>
+<tr><td>Franjas, Simpson (21 puntos, Δx = 10 mm)</td><td>3 286.22</td><td>84.34</td><td>6.25</td></tr>
+<tr><td><b>Polígono (valor de referencia)</b></td><td><b>3 299.90</b></td><td><b>83.99</b></td><td><b>6.23</b></td></tr>
+</tbody></table></div>
+</div></section>
+
+<style>
+#calculadora{background:var(--soft)}
+.calc{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}.calc>:last-child{order:-1}}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:20px}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus,button:focus-visible{outline:2px solid var(--d);outline-offset:2px}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--g);background:transparent;color:var(--ink);cursor:pointer}
+button.on{background:var(--g);color:#fff}
+.err{color:#c0392b;font-size:14px;min-height:20px;margin-top:6px}
+#perfil{width:100%;height:auto;display:block}
+.res{width:100%;border-collapse:collapse;margin-top:14px}.res td{padding:7px 4px;border-bottom:1px solid var(--line)}.res td:last-child{text-align:right;font-weight:600}
+.nota{font-size:14px;color:var(--mut)}
+</style>
+<section id="calculadora"><div class="w">
+<h2>Calcula cualquier perfil NACA de cuatro dígitos</h2>
+<p class="nota">Cambia los dígitos o la cuerda: el contorno y las propiedades se recalculan con el mismo método de la tesis (fórmula del polígono, 40 000 puntos).</p>
+<div class="calc">
+<div class="panel">
+<label for="naca">Designación NACA (4 dígitos)</label><input id="naca" inputmode="numeric" maxlength="4" value="4412">
+<label for="cuerda">Cuerda c (mm)</label><input id="cuerda" type="number" min="1" step="1" value="200">
+<div class="err" id="err" role="alert"></div>
+<div class="pre" id="pre"></div>
+<table class="res num" id="res"></table>
+</div>
+<div class="panel"><svg id="perfil" viewBox="0 0 1000 240" role="img" aria-label="Contorno del perfil calculado"></svg>
+<p class="nota" id="leyenda"></p></div>
+</div>
+</div></section>
+
+<style>
+#metodo{background:var(--soft)}
+.tabla{width:100%;border-collapse:collapse;background:var(--bg)}.tabla th,.tabla td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.tabla th{color:var(--g);border-bottom:2px solid var(--g);font-weight:600}.tabla td:last-child{text-align:right;font-weight:600}
+</style>
+<section id="resultados"><div class="w">
+<h2>Resultados con c = 200 mm</h2>
+<div class="scroll"><table class="tabla stack num" id="tabla"><thead><tr><th>Grupo</th><th>Propiedad</th><th>Valor</th></tr></thead><tbody></tbody></table></div>
+<p class="nota">Coordenadas comparadas con el NACA Report 824: la mayor diferencia es de 2.4 µm.</p>
+</div></section>
+
+
+<style>
+#descargas{background:var(--band);color:#fff}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:10px}
+.dl a{display:block;text-decoration:none;border:1px solid #7a3b52;border-radius:10px;padding:16px 18px}.dl a:hover{border-color:var(--d)}
+.dl b{display:block;font-size:17px}.dl span{color:#d6c1c8;font-size:14px}
+footer{background:var(--band);color:#d6c1c8;padding:0 0 40px;font-size:14px}footer .w{border-top:1px solid #5a2236;padding-top:22px}
+footer li{margin:4px 0}
+</style>
+<section id="descargas"><div class="w">
+<h2>Descargas</h2>
+<div class="dl">
+<a href="assets/Tesis_Perfil_NACA4412_Cuestas_Vivas.pdf"><b>Tesis completa (PDF)</b><span>Teoría, cálculos paso a paso y resultados</span></a>
+<a href="assets/Plano_NACA4412_1a1.pdf"><b>Plano a escala 1:1 (PDF)</b><span>Imprimir al 100 % en hoja carta horizontal</span></a>
+<a href="assets/NACA4412_ordenadas_c200mm.csv"><b>Ordenadas (CSV)</b><span>18 estaciones del Report 824 en mm</span></a>
+<a href="assets/NACA4412_contorno_c200mm.csv"><b>Contorno completo (CSV)</b><span>401 puntos para CAD</span></a>
+</div>
+</div></section>
+<footer><div class="w">
+<p><b style="color:#fff">Cuestas Vivas Jorge Octavio</b> · Flexión, grupo 4AM2 · Prof. Ing. Alejandro Mejía Carmona · ESIME Ticomán, Instituto Politécnico Nacional · 2026</p>
+<p>Referencias principales:</p>
+<ul>
+<li>Abbott, I. H., von Doenhoff, A. E. y Stivers, L. S. (1945). <i>Summary of airfoil data</i> (NACA Report No. 824).</li>
+<li>Abbott, I. H. y von Doenhoff, A. E. (1959). <i>Theory of wing sections</i>. Dover.</li>
+<li>Hibbeler, R. C. (2011). <i>Mecánica de materiales</i> (8.ª ed.). Pearson.</li>
+<li>Gere, J. M. y Goodno, B. J. (2009). <i>Mecánica de materiales</i> (7.ª ed.). Cengage Learning.</li>
+</ul>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const fmt=(v,d=2)=>v.toLocaleString('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/,/g,' ');
+function naca(m,p,t,N){
+  const xu=[],yu=[],xl=[],yl=[],xc=[],ycL=[];
+  for(let i=0;i<N;i++){
+    const x=(1-Math.cos(Math.PI*i/(N-1)))/2;
+    const yt=5*t*(0.2969*Math.sqrt(x)-0.1260*x-0.3516*x**2+0.2843*x**3-0.1015*x**4);
+    let yc=0,dy=0;
+    if(m>0){ if(p>0&&x<p){yc=m/p**2*(2*p*x-x**2);dy=2*m/p**2*(p-x)} else {yc=m/(1-p)**2*((1-2*p)+2*p*x-x**2);dy=2*m/(1-p)**2*(p-x)} }
+    const th=Math.atan(dy);
+    xu.push(x-yt*Math.sin(th));yu.push(yc+yt*Math.cos(th));xl.push(x+yt*Math.sin(th));yl.push(yc-yt*Math.cos(th));xc.push(x);ycL.push(yc);
+  }
+  const X=[...xu].reverse().concat(xl.slice(1)),Y=[...yu].reverse().concat(yl.slice(1));
+  return {X,Y,xc,yc:ycL};
+}
+function props(X,Y,c){
+  let A=0,Qx=0,Qy=0,Ix=0,Iy=0,Ixy=0;const n=X.length;
+  for(let i=0;i<n;i++){const j=(i+1)%n,x0=X[i]*c,y0=Y[i]*c,x1=X[j]*c,y1=Y[j]*c,a=x0*y1-x1*y0;
+    A+=a;Qy+=(x0+x1)*a;Qx+=(y0+y1)*a;Ix+=(y0*y0+y0*y1+y1*y1)*a;Iy+=(x0*x0+x0*x1+x1*x1)*a;Ixy+=(x0*y1+2*x0*y0+2*x1*y1+x1*y0)*a}
+  const s=Math.sign(A);A=A*s/2;Qy*=s/6;Qx*=s/6;Ix*=s/12;Iy*=s/12;Ixy*=s/24;
+  const xb=Qy/A,yb=Qx/A,Ixc=Ix-A*yb*yb,Iyc=Iy-A*xb*xb,Ixyc=Ixy-A*xb*yb,av=(Ixc+Iyc)/2,R=Math.hypot((Ixc-Iyc)/2,Ixyc);
+  const thp=0.5*Math.atan(-2*Ixyc/(Ixc-Iyc))*180/Math.PI;
+  return {A,xb,yb,Ixc,Iyc,Ixyc,J:Ixc+Iyc,I1:av+R,I2:av-R,thp};
+}
+function dibujar(svg,g,pr,c,opt){
+  const Wd=1000,Hd=opt.h,pad=40,esc=(Wd-2*pad)/1,ymax=Math.max(...g.Y),ymin=Math.min(...g.Y),oy=Hd/2+(ymax+ymin)/2*esc;
+  const P=(x,y)=>`${(pad+x*esc).toFixed(1)},${(oy-y*esc).toFixed(1)}`;
+  const k=Math.max(1,Math.floor(g.X.length/800));
+  const pts=g.X.filter((_,i)=>i%k===0).map((x,i)=>P(x,g.Y[i*k])).join(' ');
+  const cam=g.xc.filter((_,i)=>i%k===0).map((x,i)=>P(x,g.yc[i*k])).join(' ');
+  const cx=pad+pr.xb/c*esc,cy=oy-pr.yb/c*esc,col=opt.ink,acc=opt.acc;
+  let s=`<polygon points="${pts}" fill="${opt.fill}" stroke="${col}" stroke-width="2.2"/>`+
+  `<line x1="${pad}" y1="${oy}" x2="${pad+esc}" y2="${oy}" stroke="${opt.mut}" stroke-dasharray="7 5" stroke-width="1.5"/>`+
+  `<polyline points="${cam}" fill="none" stroke="${acc}" stroke-width="2" stroke-dasharray="2 4"/>`+
+  `<circle cx="${cx}" cy="${cy}" r="9" fill="none" stroke="${opt.cg}" stroke-width="2.5"/><line x1="${cx-16}" y1="${cy}" x2="${cx+16}" y2="${cy}" stroke="${opt.cg}" stroke-width="2"/><line x1="${cx}" y1="${cy-16}" x2="${cx}" y2="${cy+16}" stroke="${opt.cg}" stroke-width="2"/>`;
+  if(opt.labels){s+=`<text x="${cx+14}" y="${cy-14}" fill="${opt.cg}" font-size="20" font-weight="700">C</text><text x="${pad-6}" y="${oy+24}" fill="${opt.mut}" font-size="16" text-anchor="middle">BA</text><text x="${pad+esc+6}" y="${oy+24}" fill="${opt.mut}" font-size="16" text-anchor="middle">BS</text>`}
+  svg.innerHTML=s;
+}
+// hero
+{const g=naca(.04,.4,.12,400),pr=props(g.X,g.Y,200);dibujar($('heroSvg'),g,pr,200,{h:200,fill:'rgba(255,255,255,.08)',ink:'#ffffff',mut:'#c9a9b5',acc:'#B08D57',cg:'#e7cc9a',labels:true})}
+// calculadora
+const presets=['4412','2412','4415','0012','6409'];
+$('pre').innerHTML=presets.map(p=>`<button type="button" data-p="${p}">NACA ${p}</button>`).join('');
+function calc(){
+  const d=$('naca').value.trim(),c=parseFloat($('cuerda').value);
+  document.querySelectorAll('#pre button').forEach(b=>b.classList.toggle('on',b.dataset.p===d));
+  if(!/^\d{4}$/.test(d)){$('err').textContent='Escribe cuatro dígitos, por ejemplo 4412.';return}
+  if(!(c>0)){$('err').textContent='La cuerda debe ser un número mayor que cero.';return}
+  const m=+d[0]/100,p=+d[1]/10,t=+d.slice(2)/100;
+  if(t<=0){$('err').textContent='El espesor (últimos dos dígitos) no puede ser cero.';return}
+  if(m>0&&p===0){$('err').textContent='Con combadura, el segundo dígito no puede ser 0: la línea media no está definida.';return}
+  $('err').textContent='';
+  const g=naca(m,p,t,40001),pr=props(g.X,g.Y,c);
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+  dibujar($("perfil"),g,pr,c,{h:240,fill:dark?'rgba(176,141,87,.12)':'rgba(110,30,58,.07)',ink:dark?'#f1ecee':'#6E1E3A',mut:'#8a8f98',acc:'#B08D57',cg:dark?'#e7cc9a':'#6E1E3A',labels:true});
+  const filas=[['Área A',fmt(pr.A)+' mm²'],['Centroide x̄',fmt(pr.xb)+' mm'],['Centroide ȳ',fmt(pr.yb)+' mm'],['I respecto a x̄',fmt(pr.Ixc)+' mm⁴'],['I respecto a ȳ',fmt(pr.Iyc)+' mm⁴'],['Producto de inercia',fmt(pr.Ixyc)+' mm⁴'],['Momento polar J',fmt(pr.J)+' mm⁴'],['Giro de ejes θp',fmt(pr.thp)+'°']];
+  $('res').innerHTML=filas.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join('');
+  $('leyenda').textContent=`NACA ${d}: combadura ${m*100} % en ${p*100} % de la cuerda, espesor ${Math.round(t*100)} %. Línea punteada dorada: línea media. C: centroide.`;
+}
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('naca').value=b.dataset.p;calc()}});
+$('naca').addEventListener('input',calc);$('cuerda').addEventListener('input',calc);
+calc();
+// pasos
+const pasos=[['1. Parámetros','NACA 4412: combadura m = 4 %, en p = 40 % de la cuerda, espesor t = 12 %, con cuerda de 200 mm.'],
+['2. Contorno','Medio espesor yt y línea media yc con las ecuaciones NACA; el espesor se aplica perpendicular a la línea media.'],
+['3. Verificación','Las ordenadas se comparan con el NACA Report 824: la diferencia máxima es de 2.4 µm.'],
+['4. Propiedades','Área, momentos de primer orden y centroide; después inercias, ejes paralelos, ejes principales y círculo de Mohr.']];
+$('pasos').innerHTML=pasos.map(p=>`<div class="paso"><b>${p[0]}</b><p>${p[1]}</p></div>`).join('');
+const barras=[['Trapecio (18 estaciones)',0.26,''],['Simpson (21 puntos)',0.36,''],['Polígono (80 000 puntos)',0.00,'e']];
+$('barras').innerHTML=barras.map(b=>`<div class="bar ${b[2]}"><span>${b[0]}</span><i style="width:${Math.max(b[1]/0.4*100,1)}%"></i><span class="num">${b[1].toFixed(2)} mm</span></div>`).join('');
+// tabla
+const T=[['Geometría','Cuerda c','200.00 mm'],['Geometría','Espesor máximo (x = 60 mm)','24.04 mm'],['Geometría','Combadura máxima (x = 80 mm)','8.00 mm'],['Área','A','3 299.90 mm²'],
+['Primer orden','Qx','20 552.11 mm³'],['Primer orden','Qy','277 148.08 mm³'],['Centroide','x̄','83.99 mm'],['Centroide','ȳ','6.23 mm'],
+['Inercia centroidal','Ix̄','120 919.50 mm⁴'],['Inercia centroidal','Iȳ','7 311 346.64 mm⁴'],['Inercia centroidal','Ix̄ȳ','23 688.85 mm⁴'],
+['Polar','J en el centroide','7 432 266.14 mm⁴'],['Principales','I1 (máximo)','7 311 424.68 mm⁴'],['Principales','I2 (mínimo)','120 841.46 mm⁴'],['Principales','θp','0.19°']];
+$('tabla').tBodies[0].innerHTML=T.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
